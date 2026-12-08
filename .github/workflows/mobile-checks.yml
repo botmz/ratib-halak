@@ -1,0 +1,33 @@
+name: Mobile checks
+
+on:
+  push:
+    paths:
+      - "artifacts/mobile/**"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "package.json"
+  pull_request:
+    paths:
+      - "artifacts/mobile/**"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "package.json"
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.26.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @workspace/mobile run typecheck
+      - run: pnpm --filter @workspace/mobile run lint
+      - run: pnpm --filter @workspace/mobile run test
+      - run: pnpm --filter @workspace/mobile exec expo export --platform android

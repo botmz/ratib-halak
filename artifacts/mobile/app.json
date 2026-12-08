@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "رتب حالك — Ratib Halak",
+    "slug": "mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon_2.png",
+    "scheme": "mobile",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "com.ratibhalak.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/icon_2.png",
+        "backgroundColor": "#2563EB"
+      }
+    },
+    "web": {
+      "favicon": "./assets/images/icon_2.png",
+      "output": "static"
+    },
+    "splash": {
+      "backgroundColor": "#F8FAFC",
+      "image": "./assets/images/icon_2.png",
+      "resizeMode": "contain"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-secure-store"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
